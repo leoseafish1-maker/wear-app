@@ -1,0 +1,33 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "NIXPACKS",
+    "nixpacksConfig": {
+      "phases": {
+        "install": "pip install -r requirements.txt",
+        "build": "",
+        "start": "uvicorn main:app --host 0.0.0.0 --port $PORT"
+      }
+    }
+  },
+  "deploy": {
+    "startCommand": "uvicorn main:app --host 0.0.0.0 --port $PORT",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 5
+  },
+  "env": {
+    "PYTHON_VERSION": "3.11.4",
+    "REPLICATE_API_TOKEN": {
+      "description": "Replicate API Token",
+      "required": true
+    },
+    "SUPABASE_URL": {
+      "description": "Supabase Database URL",
+      "required": true
+    },
+    "SUPABASE_ANON_KEY": {
+      "description": "Supabase Anonymous Key",
+      "required": true
+    }
+  }
+}
